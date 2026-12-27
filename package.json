@@ -1,5 +1,5 @@
 {
-  "name": "node-typescript-no-transpiler-template",
+  "name": "ts-async-builder",
   "version": "1.0.0",
   "description": "",
   "main": "dist/index.js",
@@ -14,15 +14,15 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/ye-yu/node-typescript-no-transpiler-template.git"
+    "url": "git+https://github.com/ye-yu/ts-async-builder.git"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "bugs": {
-    "url": "https://github.com/ye-yu/node-typescript-no-transpiler-template/issues"
+    "url": "https://github.com/ye-yu/ts-async-builder/issues"
   },
-  "homepage": "https://github.com/ye-yu/node-typescript-no-transpiler-template#readme",
+  "homepage": "https://github.com/ye-yu/ts-async-builder#readme",
   "devDependencies": {
     "@types/node": "^24.13.3",
     "typescript": "^7.0.2"
