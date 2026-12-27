@@ -59,6 +59,21 @@ describe('byDataClass', () => {
     assert.deepEqual(lastCalledByConstructor?.name, undefined)
     assert.deepEqual(lastCalledByConstructor?.isActive, undefined)
   })
+
+  it("should reject when a property cannot be set", async () => {
+    class ReadOnlyValue {
+      get value() {
+        return "initial"
+      }
+    }
+
+    const ReadOnlyValueBuilder = byDataClass(ReadOnlyValue)
+
+    await assert.rejects(
+      async () => await ReadOnlyValueBuilder().value("changed"),
+      { message: "Unable to set properties: value" }
+    )
+  })
 })
 
 describe('byInterface', () => {

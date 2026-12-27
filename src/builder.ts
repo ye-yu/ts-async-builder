@@ -21,14 +21,24 @@ export function byDataClass<
   function factory() {
     const constructorArgs: any[] = []
     const postConstruct: Record<string, any> = {}
+    const unsettableProps: [string, any][] = []
     const awaitable: PromiseLike<InstanceType<Constructable>> = {
-      then(resolve) {
-        if (!resolve) throw new Error("resolve function not passed")
+      then(resolve, reject) {
         const instance = Reflect.construct(clazz, constructorArgs)
         for (const [key, value] of Object.entries(postConstruct)) {
-          Reflect.set(instance, key, value)
+          const success = Reflect.set(instance, key, value)
+          if (success) continue
+          unsettableProps.push([key, value])
         }
-        return Promise.resolve(resolve(instance))
+        if (unsettableProps.length) {
+          const formattedProps = unsettableProps.map(([key]) => key).join(', ')
+          const msg = `Unable to set properties: ${formattedProps}`
+          const err = new Error(msg, { cause: unsettableProps })
+          if (reject) return Promise.resolve(reject(err))
+          return Promise.reject(err)
+        }
+        const resolved = resolve!(instance)
+        return Promise.resolve(resolved)
       }
     }
 
