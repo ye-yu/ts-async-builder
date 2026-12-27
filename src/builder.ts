@@ -64,6 +64,10 @@ export function byDataClass<
   return factory as any
 }
 
+export function byInterface<T>() {
+  return byDataClass<{ new(): T }>(Object as any)
+}
+
 type ConstructorNameToBuildable<
   Constructable extends { new(...args: any[]): any },
   ConstructorArgsNames extends string[]

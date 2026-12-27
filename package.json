@@ -1,22 +1,41 @@
 {
   "name": "ts-async-builder",
   "version": "1.0.0",
-  "description": "",
+  "description": "Type-safe async-style builders for JavaScript classes and TypeScript interfaces",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
   "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "sideEffects": false,
   "files": [
-    "dist"
+    "dist",
+    "README.md"
   ],
   "scripts": {
     "test": "node --test",
-    "build": "tsc -p tsconfig.build.json"
+    "build": "tsc -p tsconfig.build.json",
+    "prepack": "npm run build",
+    "prepublishOnly": "npm test"
   },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/ye-yu/ts-async-builder.git"
   },
-  "keywords": [],
+  "keywords": [
+    "builder",
+    "data-builder",
+    "interface",
+    "object-builder",
+    "test-data",
+    "fixtures",
+    "typescript"
+  ],
   "author": "",
   "license": "ISC",
   "bugs": {

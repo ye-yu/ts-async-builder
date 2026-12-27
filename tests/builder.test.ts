@@ -1,6 +1,6 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
-import { byDataClass } from '../src/builder.ts';
+import { byDataClass, byInterface } from '../src/builder.ts';
 
 describe('byDataClass', () => {
   type DataProperties<T> = {
@@ -58,5 +58,27 @@ describe('byDataClass', () => {
     assert.deepEqual(lastCalledByConstructor?.id, undefined)
     assert.deepEqual(lastCalledByConstructor?.name, undefined)
     assert.deepEqual(lastCalledByConstructor?.isActive, undefined)
+  })
+})
+
+describe('byInterface', () => {
+  interface UserData {
+    id: string;
+    name: string;
+    isActive: boolean;
+  }
+
+  it("should build an object from interface properties", async () => {
+    const UserBuilder = byInterface<UserData>()
+    const user = await UserBuilder()
+      .id("1")
+      .name("nodejs")
+      .isActive(true)
+
+    assert.deepEqual(user, {
+      id: "1",
+      name: "nodejs",
+      isActive: true
+    })
   })
 })
